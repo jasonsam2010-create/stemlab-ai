@@ -5,11 +5,18 @@ import tempfile
 import zipfile
 from pathlib import Path
 import streamlit as st
+import sys
+import importlib.util
 
 st.set_page_config(page_title="STEMLAB AI — Stem Separator", page_icon="🎧", layout="centered")
 
 st.title("🎧 STEMLAB AI")
 st.subheader("One Song. Four Stems.")
+st.write("Python executable:", sys.executable)
+st.write(
+    "Demucs installed:",
+    importlib.util.find_spec("demucs") is not None
+)
 st.write("Separate an audio track into vocals, drums, bass and other instruments.")
 
 st.info(
