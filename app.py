@@ -26,10 +26,16 @@ st.info(
 )
 
 uploaded = st.file_uploader(
-    "Upload your audio",
+    "Choose an audio file",
     type=["mp3", "wav"],
-    key="stemlab_uploader"
+    accept_multiple_files=False,
+    key="audio_upload",
 )
+
+if uploaded:
+    st.success("Audio uploaded successfully!")
+    st.write("Filename:", uploaded.name)
+    st.write("File size:", uploaded.size, "bytes")
 
 if uploaded is not None:
     st.success(f"File received: {uploaded.name}")
