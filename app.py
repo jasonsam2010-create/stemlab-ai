@@ -25,7 +25,14 @@ st.info(
     "processed in temporary storage and is not intentionally kept after the session."
 )
 
-uploaded = st.file_uploader("Choose an MP3 or WAV file", type=["mp3", "wav"])
+uploaded = st.file_uploader(
+    "Upload your audio",
+    type=["mp3", "wav"],
+    key="stemlab_uploader"
+)
+
+if uploaded is not None:
+    st.success(f"File received: {uploaded.name}")
 max_mb = 15
 
 if uploaded:
