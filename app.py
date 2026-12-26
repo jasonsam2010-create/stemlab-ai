@@ -46,7 +46,7 @@ if uploaded and st.button("Separate stems", type="primary", use_container_width=
 
             progress.info("Loading the AI model and separating audio. This may take several minutes…")
             command = [
-                "python", "-m", "demucs",
+    sys.executable, "-m", "demucs",
                 "-n", "htdemucs",
                 "-o", str(output_dir),
                 str(input_path),
