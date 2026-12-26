@@ -48,6 +48,8 @@ if uploaded and st.button("Separate stems", type="primary", use_container_width=
             command = [
     sys.executable, "-m", "demucs",
                 "-n", "htdemucs",
+"--shifts", "1",
+"--overlap", "0.1",
                 "-o", str(output_dir),
                 str(input_path),
             ]
