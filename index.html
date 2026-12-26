@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090914">
+  <title>STEMLAB AI — One Song. Four Stems.</title>
+  <meta name="description" content="Separate a song into vocals, drums, bass and other instruments with STEMLAB AI.">
+  <style>
+    :root{color-scheme:dark;--bg:#090914;--panel:#111122;--panel2:#17172b;--line:#292944;--muted:#a6a6c2;--white:#f7f7ff;--purple:#9b72ff;--blue:#56b8ff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#282052 0,transparent 48%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+    .wrap{width:min(960px,92%);margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .brand{font-weight:850;letter-spacing:.11em;font-size:17px}.brand span{color:var(--purple)}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:30px}
+    main{padding:70px 0 52px;text-align:center}.eyebrow{color:#c3aaff;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    h1{font-size:clamp(42px,8vw,76px);line-height:1.02;letter-spacing:-.055em;margin:18px 0 16px}h1 span{background:linear-gradient(90deg,#b18cff,#65c6ff);background-clip:text;color:transparent}
+    .sub{max-width:610px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.65}
+    .studio{max-width:700px;margin:42px auto 0;background:linear-gradient(180deg,#17172b,#10101d);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 22px 80px #0008;text-align:left}
+    .drop{border:1.5px dashed #5e568b;border-radius:18px;padding:34px 20px;text-align:center;background:#a27bff09;cursor:pointer;transition:.2s}
+    .drop:hover,.drop.drag{border-color:var(--purple);background:#a27bff15}.upload-icon{font-size:34px;margin-bottom:10px}.drop strong{display:block;font-size:18px}.drop p{color:var(--muted);font-size:13px;margin:9px 0 0}
+    input[type=file]{display:none}.fileinfo{display:none;margin-top:16px;background:var(--panel2);padding:13px 15px;border-radius:12px;color:#ddd;font-size:13px;overflow-wrap:anywhere}
+    .btn{width:100%;margin-top:18px;padding:15px;border:0;border-radius:13px;background:linear-gradient(100deg,#895cff,#397fe8);color:white;font-size:15px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}
+    .notice{display:none;margin-top:14px;padding:13px 15px;border:1px solid #594b82;background:#211a37;border-radius:12px;color:#ddd0ff;font-size:13px;line-height:1.5}
+    .stems{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}.stem{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px 10px;text-align:center}.stem .ico{font-size:24px}.stem b{display:block;margin-top:8px;font-size:13px}.stem small{color:var(--muted);font-size:11px}
+    .foot{color:#777791;text-align:center;font-size:12px;padding:12px 0 35px}.foot a{color:#bda6ff}
+    @media(max-width:560px){main{padding-top:50px}.studio{padding:16px}.stems{grid-template-columns:repeat(2,1fr)}.tag{font-size:10px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav"><div class="brand">STEM<span>LAB</span> AI</div><div class="tag">AI AUDIO WORKSPACE</div></header>
+    <main>
+      <div class="eyebrow">Your music. Separated.</div>
+      <h1>One Song.<br><span>Four Stems.</span></h1>
+      <p class="sub">Separate a full mix into vocals, drums, bass and other instruments. A clean workspace for creators, musicians and producers.</p>
+      <section class="studio" aria-label="Audio upload">
+        <label class="drop" id="drop" for="audio">
+          <div class="upload-icon">♫</div>
+          <strong>Drop your audio here</strong>
+          <p>or tap to browse · MP3 or WAV · Choose a file you have permission to use</p>
+        </label>
+        <input id="audio" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav">
+        <div class="fileinfo" id="fileinfo"></div>
+        <button class="btn" id="separate" disabled>Separate stems</button>
+        <div class="notice" id="notice" role="status">The website interface is ready. AI processing has not been connected yet; we're setting up the processing service next. Your selected file has not been uploaded.</div>
+        <div class="stems">
+          <div class="stem"><div class="ico">🎙️</div><b>Vocals</b><small>Lead & backing</small></div>
+          <div class="stem"><div class="ico">🥁</div><b>Drums</b><small>Rhythm section</small></div>
+          <div class="stem"><div class="ico">🎸</div><b>Bass</b><small>Low end</small></div>
+          <div class="stem"><div class="ico">🎹</div><b>Other</b><small>Remaining music</small></div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">STEMLAB AI · Built for music creators · <a href="mailto:hello@stemlab.ai">Contact</a></footer>
+  </div>
+  <script>
+    const input=document.getElementById('audio'),drop=document.getElementById('drop'),info=document.getElementById('fileinfo'),button=document.getElementById('separate'),notice=document.getElementById('notice');
+    function selectFile(file){
+      if(!file)return;
+      const ok=/\.(mp3|wav)$/i.test(file.name);
+      if(!ok){info.style.display='block';info.textContent='Please choose an MP3 or WAV file.';button.disabled=true;notice.style.display='none';return;}
+      info.style.display='block';info.textContent='Selected: '+file.name+' · '+(file.size/1024/1024).toFixed(1)+' MB';
+      button.disabled=false;notice.style.display='none';
+    }
+    input.addEventListener('change',()=>selectFile(input.files[0]));
+    ['dragenter','dragover'].forEach(e=>drop.addEventListener(e,event=>{event.preventDefault();drop.classList.add('drag')}));
+    ['dragleave','drop'].forEach(e=>drop.addEventListener(e,event=>{event.preventDefault();drop.classList.remove('drag')}));
+    drop.addEventListener('drop',event=>{const file=event.dataTransfer.files[0];selectFile(file)});
+    button.addEventListener('click',()=>{notice.style.display='block';notice.scrollIntoView({behavior:'smooth',block:'nearest'})});
+  </script>
+</body>
+</html>
